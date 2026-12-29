@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shortcuts UVM</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#20232b;--muted:#747987;--line:#e7e9ee;--accent:#b51f35;--accent2:#8f1729;--soft:#fff0f2;--shadow:0 8px 28px rgba(24,28,40,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#191b22;color:white;padding:22px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#b51f35;display:grid;place-items:center;font-size:22px;font-weight:800}.brand h1{font-size:19px;margin:0;letter-spacing:.3px}.brand p{margin:2px 0 0;color:#b8bbc5;font-size:12px}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}.wrap{max-width:1180px;margin:28px auto;padding:0 20px}
+.topline{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}.topline h2{font-size:25px;margin:0 0 4px}.topline p{margin:0;color:var(--muted)}
+button,.filelabel{border:0;border-radius:10px;padding:10px 14px;font-weight:650;font-size:13px;cursor:pointer;transition:.15s}
+.primary{background:var(--accent);color:white}.primary:hover{background:var(--accent2)}.secondary{background:#f0f1f4;color:#333844}.darkbtn{background:#30333c;color:white}.ghost{background:transparent;color:var(--muted);padding:7px 9px}.ghost:hover{background:#f0f1f4;color:var(--ink)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e9a7b1;outline-offset:2px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:18px}.search{flex:1;position:relative}.search span{position:absolute;left:14px;top:11px;color:#858a96}.search input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--line);border-radius:12px;background:white;font:inherit}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px}.sidebar,.content{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.sidebar{padding:15px;height:max-content}.sidehead{display:flex;justify-content:space-between;align-items:center;margin:3px 2px 12px;font-weight:750;font-size:13px}.category-list{display:grid;gap:5px}.cat{display:flex;align-items:center;justify-content:space-between;text-align:left;background:transparent;color:#4d5360;width:100%;padding:10px;border-radius:9px;font-weight:600}.cat:hover,.cat.active{background:var(--soft);color:var(--accent)}.count{font-size:11px;color:#969ba5}.cat.active .count{color:var(--accent)}
+.content{padding:20px;min-height:420px}.content-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.content-head h3{margin:0;font-size:18px}.content-head small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;flex-direction:column;gap:10px;min-width:0}.cardtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.card h4{margin:0;font-size:14px}.tag{font-size:10px;color:var(--accent);background:var(--soft);padding:4px 7px;border-radius:20px;white-space:nowrap}.bodytext{color:#59606d;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:116px;overflow:auto}.cardfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f0f1f4;padding-top:9px;margin-top:auto}.cardfoot span{font-size:11px;color:#999eaa}.actions{display:flex;gap:4px}.copy{background:#252832;color:white;padding:8px 11px}.copy:hover{background:var(--accent)}.empty{padding:50px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}
+footer{max-width:1180px;margin:15px auto 35px;padding:0 20px;color:#9297a2;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+.modalback{display:none;position:fixed;inset:0;background:rgba(18,20,27,.48);z-index:10;padding:18px;align-items:center;justify-content:center}.modalback.show{display:flex}.modal{background:white;width:min(560px,100%);border-radius:17px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}.modal h3{margin:0 0 17px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:700;color:#555b67}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;background:white}.field textarea{min-height:150px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#22252d;color:white;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:760px){header{padding:17px 18px}.wrap{margin:20px auto;padding:0 13px}.layout{grid-template-columns:1fr}.sidebar{padding:12px}.category-list{display:flex;overflow:auto;padding-bottom:3px}.cat{white-space:nowrap;width:auto;flex:0 0 auto}.cards{grid-template-columns:1fr}.topline{align-items:flex-start;flex-direction:column}.toolbar{flex-wrap:wrap}.content{padding:14px}.header-actions button{padding:9px 10px}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">S</div><div><h1>SHORTCUTS UVM</h1><p>Respuestas rápidas para tu operación</p></div></div>
+ <div class="header-actions"><button class="secondary" id="exportBtn">Exportar respaldo</button><label class="filelabel secondary" for="importFile">Importar</label><input id="importFile" type="file" accept="application/json" hidden></div>
+</header>
+<main class="wrap">
+ <div class="topline"><div><h2>Mis respuestas</h2><p>Organiza tus mensajes y cópialos en segundos.</p></div><button class="primary" id="addBtn">＋ Nueva respuesta</button></div>
+ <div class="toolbar"><div class="search"><span>⌕</span><input id="search" placeholder="Buscar en título y contenido..." autocomplete="off"></div><button class="secondary" id="sortBtn">A–Z</button></div>
+ <div class="layout">
+  <aside class="sidebar"><div class="sidehead"><span>CATEGORÍAS</span><button class="ghost" id="addCatBtn">＋ Añadir</button></div><div class="category-list" id="categoryList"></div></aside>
+  <section class="content"><div class="content-head"><div><h3 id="sectionTitle">Todas las respuestas</h3><small id="resultCount"></small></div></div><div class="cards" id="cards"></div></section>
+ </div>
+</main>
+<footer><span>Tus respuestas se guardan en este navegador.</span><span>Shortcuts UVM · Uso personal</span></footer>
+<div class="modalback" id="modalBack"><form class="modal" id="entryForm"><h3 id="modalTitle">Nueva respuesta</h3><div class="field"><label for="entryTitle">TÍTULO</label><input id="entryTitle" required maxlength="90" placeholder="Ej. Saludo de tarde"></div><div class="field"><label for="entryCategory">CATEGORÍA</label><select id="entryCategory"></select></div><div class="field"><label for="entryText">CONTENIDO DE LA RESPUESTA</label><textarea id="entryText" required placeholder="Escribe o pega aquí tu mensaje..."></textarea></div><div class="modal-actions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Guardar respuesta</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script>
+const starterCategories=["Saludos","Perfilamiento","Costos y becas","Documentación","Plan de estudios","Promociones","Transferencias","Seguimiento","Fidelización","Otras respuestas"];
+let categories=JSON.parse(localStorage.getItem("sc_categories")||"null")||starterCategories;
+let entries=JSON.parse(localStorage.getItem("sc_entries")||"null")||[];
+let active="Todas";let editing=null;let alphabetical=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("sc_categories",JSON.stringify(categories));localStorage.setItem("sc_entries",JSON.stringify(entries))}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const cats=["Todas",...categories];
+ $("categoryList").innerHTML=cats.map(c=>`<button class="cat ${active===c?"active":""}" data-cat="${esc(c)}"><span>${esc(c)}</span><span class="count">${c==="Todas"?entries.length:entries.filter(e=>e.category===c).length}</span></button>`).join("");
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()});
+ let shown=entries.filter(e=>(active==="Todas"||e.category===active)&&(!q||(e.title+" "+e.text+" "+e.category).toLowerCase().includes(q)));
+ if(alphabetical)shown.sort((a,b)=>a.title.localeCompare(b.title,"es"));
+ $("sectionTitle").textContent=active==="Todas"?"Todas las respuestas":active;
+ $("resultCount").textContent=`${shown.length} ${shown.length===1?"respuesta":"respuestas"}`;
+ $("cards").innerHTML=shown.length?shown.map(e=>`<article class="card"><div class="cardtop"><h4>${esc(e.title)}</h4><span class="tag">${esc(e.category)}</span></div><div class="bodytext">${esc(e.text)}</div><div class="cardfoot"><span>Respuesta rápida</span><div class="actions"><button class="ghost" data-edit="${e.id}" title="Editar">✎</button><button class="ghost" data-delete="${e.id}" title="Eliminar">⌫</button><button class="copy" data-copy="${e.id}">▢ Copiar</button></div></div></article>`).join(""):`<div class="empty" style="grid-column:1/-1"><strong>${q?"No encontramos resultados":"Todavía no hay respuestas aquí"}</strong>${q?"Prueba con otra palabra o categoría.":"Agrega tu primera plantilla con el botón “Nueva respuesta”."}</div>`;
+ document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyEntry(b.dataset.copy));
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>openEntry(b.dataset.edit));
+ document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteEntry(b.dataset.delete));
+}
+function copyEntry(id){const e=entries.find(x=>x.id===id);if(!e)return;const fallback=()=>{const t=document.createElement("textarea");t.value=e.text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();toast("Respuesta copiada")};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(e.text).then(()=>toast("Respuesta copiada")).catch(fallback)}else fallback()}
+function fillCategories(selected){$("entryCategory").innerHTML=categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");if(selected)$("entryCategory").value=selected}
+function openEntry(id=null){editing=id;const e=entries.find(x=>x.id===id);$("modalTitle").textContent=e?"Editar respuesta":"Nueva respuesta";$("entryTitle").value=e?.title||"";$("entryText").value=e?.text||"";fillCategories(e?.category|| (active!=="Todas"?active:categories[0]));$("modalBack").classList.add("show");$("entryTitle").focus()}
+function closeModal(){$("modalBack").classList.remove("show")}
+function deleteEntry(id){const e=entries.find(x=>x.id===id);if(e&&confirm(`¿Eliminar "${e.title}"?`)){entries=entries.filter(x=>x.id!==id);save();render();toast("Respuesta eliminada")}}
+$("addBtn").onclick=()=>openEntry();$("cancelBtn").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target===$("modalBack"))closeModal()};
+$("entryForm").onsubmit=e=>{e.preventDefault();const item={id:editing||String(Date.now()),title:$("entryTitle").value.trim(),category:$("entryCategory").value,text:$("entryText").value.trim()};if(editing)entries=entries.map(x=>x.id===editing?item:x);else entries.unshift(item);save();active=item.category;closeModal();render();toast("Respuesta guardada")};
+$("search").oninput=render;$("sortBtn").onclick=()=>{alphabetical=!alphabetical;$("sortBtn").textContent=alphabetical?"Orden original":"A–Z";render()};
+$("addCatBtn").onclick=()=>{const name=prompt("Nombre de la nueva categoría:");if(!name)return;const clean=name.trim();if(!clean)return;if(categories.some(c=>c.toLowerCase()===clean.toLowerCase())){toast("Esa categoría ya existe");return}categories.push(clean);save();active=clean;render();toast("Categoría creada")};
+$("exportBtn").onclick=()=>{const data={categories,entries};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="respaldo-shortcuts-uvm.json";a.click();URL.revokeObjectURL(a.href);toast("Respaldo descargado")};
+$("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.categories)||!Array.isArray(data.entries))throw Error();if(confirm("La importación reemplazará las respuestas y categorías actuales. ¿Continuar?")){categories=data.categories;entries=data.entries;save();active="Todas";render();toast("Respaldo importado")}}catch{alert("No se pudo importar. Selecciona un respaldo válido de Shortcuts UVM.")}e.target.value=""};
+render();
+</script>
+</body>
+</html>
